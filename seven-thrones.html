@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seven Thrones · Leandria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c; --gold-light: #e8c96a; --gold-dim: #7a5e28;
+    --bark: #2b1e0e; --bark-mid: #3d2b14; --pine: #1a2e1a;
+    --cream: #f5ead8; --cream-dim: #c8b89a;
+    --river: #3a6e7a; --river-light: #5fa8b8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bark); color: var(--cream); font-family: 'Crimson Pro', Georgia, serif; font-size: 18px; line-height: 1.7; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 1000; opacity: 0.4; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1rem 3rem; background: linear-gradient(to bottom, rgba(20,12,4,0.95), transparent); backdrop-filter: blur(2px); }
+  .nav-brand { font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase; text-decoration: none; }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; flex-wrap: wrap; }
+  .nav-links a { font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream-dim); text-decoration: none; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold); }
+
+  #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; overflow: hidden; padding: 2rem; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(58,110,122,0.18) 0%, transparent 70%), linear-gradient(170deg, #0d0802 0%, #1e1208 40%, #2b1e0e 70%, #1a2410 100%); }
+  .trees { position: absolute; bottom: 0; left: 0; right: 0; height: 45%; background: linear-gradient(to top, #0a0602 0%, transparent 100%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400'%3E%3Cpolygon points='0,400 60,200 120,400' fill='%23080502'/%3E%3Cpolygon points='80,400 160,150 240,400' fill='%230a0603'/%3E%3Cpolygon points='260,400 340,120 420,400' fill='%230c0704'/%3E%3Cpolygon points='460,400 530,100 600,400' fill='%230a0603'/%3E%3Cpolygon points='650,400 720,130 790,400' fill='%230c0704'/%3E%3Cpolygon points='860,400 930,140 1000,400' fill='%230a0603'/%3E%3Cpolygon points='1060,400 1130,110 1200,400' fill='%230c0704'/%3E%3C/svg%3E") bottom/cover no-repeat; }
+  .stars { position: absolute; inset: 0; background-image: radial-gradient(1px 1px at 10% 15%, rgba(255,240,200,0.8) 0%, transparent 100%), radial-gradient(1px 1px at 40% 8%, rgba(255,240,200,0.9) 0%, transparent 100%), radial-gradient(1px 1px at 70% 18%, rgba(255,240,200,0.7) 0%, transparent 100%), radial-gradient(1.5px 1.5px at 35% 12%, rgba(255,240,200,1) 0%, transparent 100%), radial-gradient(1.5px 1.5px at 78% 6%, rgba(255,240,200,0.9) 0%, transparent 100%); }
+  .hero-content { position: relative; z-index: 2; animation: heroFade 1.8s ease forwards; }
+  @keyframes heroFade { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes glow { from { filter: drop-shadow(0 0 10px rgba(201,168,76,0.4)); } to { filter: drop-shadow(0 0 30px rgba(201,168,76,0.9)); } }
+  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+  .crown-icon { font-size: 3rem; margin-bottom: 1.5rem; display: block; animation: glow 3s ease-in-out infinite alternate; }
+  .hero-eyebrow { font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.5em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; opacity: 0; animation: heroFade 1.8s ease 0.3s forwards; }
+  h1 { font-family: 'Cinzel Decorative', serif; font-size: clamp(2.8rem, 7vw, 6rem); font-weight: 900; line-height: 1.05; color: var(--cream); text-shadow: 0 0 60px rgba(201,168,76,0.3), 0 4px 20px rgba(0,0,0,0.8); margin-bottom: 0.3em; opacity: 0; animation: heroFade 1.8s ease 0.5s forwards; }
+  h1 span { color: var(--gold); }
+  .hero-sub { font-family: 'Cinzel', serif; font-size: clamp(0.9rem,2vw,1.1rem); letter-spacing: 0.15em; color: var(--cream-dim); margin-bottom: 3rem; opacity: 0; animation: heroFade 1.8s ease 0.8s forwards; }
+  .hero-tagline { font-style: italic; font-size: 1.3rem; color: var(--cream-dim); max-width: 560px; margin: 0 auto 3rem; opacity: 0; animation: heroFade 1.8s ease 1s forwards; }
+  .btn-group { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; opacity: 0; animation: heroFade 1.8s ease 1.2s forwards; }
+  .scroll-indicator { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; opacity: 0.5; animation: bounce 2s ease-in-out infinite; }
+  .scroll-indicator span { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.3em; color: var(--gold-dim); text-transform: uppercase; }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold-dim), transparent); }
+
+  .btn-primary { font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; background: linear-gradient(135deg, var(--gold), var(--gold-dim)); color: var(--bark); padding: 1rem 2.5rem; border: none; cursor: pointer; text-decoration: none; transition: all 0.3s; clip-path: polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%); font-weight: 600; display: inline-block; }
+  .btn-primary:hover { background: linear-gradient(135deg, var(--gold-light), var(--gold)); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.4); }
+  .btn-secondary { font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; background: transparent; color: var(--gold); padding: 1rem 2.5rem; border: 1px solid var(--gold-dim); cursor: pointer; text-decoration: none; transition: all 0.3s; clip-path: polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%); display: inline-block; }
+  .btn-secondary:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); transform: translateY(-2px); }
+
+  .royal-divider { display: flex; align-items: center; gap: 1rem; justify-content: center; margin: 1.5rem 0; }
+  .royal-divider::before, .royal-divider::after { content: ''; flex: 1; max-width: 120px; height: 1px; }
+  .royal-divider::before { background: linear-gradient(to right, transparent, var(--gold-dim)); }
+  .royal-divider::after { background: linear-gradient(to left, transparent, var(--gold-dim)); }
+  .royal-divider span { color: var(--gold); font-size: 1rem; }
+
+  .section-inner { max-width: 960px; margin: 0 auto; }
+  .section-label { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.5em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 1rem; text-align: center; }
+  h2 { font-family: 'Cinzel Decorative', serif; font-size: clamp(1.8rem,4vw,3rem); color: var(--cream); text-align: center; margin-bottom: 1rem; line-height: 1.2; }
+  .vision-text { font-size: 1.1rem; color: var(--cream-dim); text-align: center; max-width: 700px; margin: 0 auto 2rem; line-height: 1.9; }
+
+  #vision { padding: 8rem 2rem; background: linear-gradient(180deg, var(--bark) 0%, var(--bark-mid) 50%, var(--pine) 100%); }
+  .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .pillar { background: linear-gradient(145deg, rgba(92,63,30,0.2), rgba(20,12,4,0.4)); border: 1px solid rgba(201,168,76,0.15); padding: 2.5rem 2rem; position: relative; transition: all 0.4s; overflow: hidden; }
+  .pillar::before { content: ''; position: absolute; top:0; left:0; width:100%; height:3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); transform: scaleX(0); transition: transform 0.4s; }
+  .pillar:hover::before { transform: scaleX(1); }
+  .pillar:hover { border-color: rgba(201,168,76,0.35); transform: translateY(-4px); }
+  .pillar-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+  .pillar h3 { font-family: 'Cinzel', serif; font-size: 1rem; color: var(--gold); margin-bottom: 0.75rem; }
+  .pillar p { font-size: 0.95rem; color: var(--cream-dim); line-height: 1.7; }
+
+  #towns { padding: 8rem 2rem; background: linear-gradient(180deg, var(--pine) 0%, var(--bark) 100%); }
+  .towns-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1rem; margin-top: 3rem; }
+  .town-card { border: 1px solid rgba(201,168,76,0.2); padding: 2rem 1.5rem; text-align: center; background: rgba(10,6,2,0.4); transition: all 0.3s; }
+  .town-card:hover { border-color: var(--gold); background: rgba(201,168,76,0.06); transform: scale(1.03); }
+  .town-num { font-family: 'Cinzel Decorative', serif; font-size: 2.5rem; color: rgba(201,168,76,0.2); line-height: 1; margin-bottom: 0.5rem; }
+  .town-name { font-family: 'Cinzel', serif; font-size: 0.9rem; color: var(--gold); letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+  .town-desc { font-size: 0.85rem; color: var(--cream-dim); font-style: italic; }
+
+  #land { padding: 8rem 2rem; background: linear-gradient(180deg, var(--bark) 0%, #0e1a1a 60%, var(--bark) 100%); text-align: center; }
+  .land-features { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin: 3rem auto; max-width: 800px; }
+  .land-tag { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; border: 1px solid rgba(95,168,184,0.4); color: var(--river-light); padding: 0.6rem 1.2rem; transition: all 0.3s; clip-path: polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%); }
+  .land-tag:hover { background: rgba(95,168,184,0.1); border-color: var(--river-light); }
+
+  #crypto { padding: 8rem 2rem; background: linear-gradient(180deg, var(--bark) 0%, var(--bark-mid) 100%); text-align: center; }
+  .crypto-box { max-width: 600px; margin: 3rem auto; border: 1px solid rgba(201,168,76,0.3); padding: 3rem; background: radial-gradient(ellipse at center, rgba(201,168,76,0.06) 0%, transparent 70%); }
+  .crypto-symbol { font-size: 4rem; color: var(--gold); text-shadow: 0 0 40px rgba(201,168,76,0.5); margin-bottom: 1rem; display: block; animation: glow 3s ease-in-out infinite alternate; }
+  .crypto-name { font-family: 'Cinzel', serif; font-size: 1.4rem; color: var(--cream); margin-bottom: 0.5rem; }
+  .crypto-ticker { font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 0.4em; color: var(--gold); margin-bottom: 1.5rem; }
+
+  /* MARKETPLACE */
+  #marketplace { padding: 8rem 2rem; background: linear-gradient(180deg, #0d0802 0%, var(--bark-mid) 60%, var(--bark) 100%); }
+  .market-who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 800px; margin: 2rem auto 3rem; }
+  .market-who-card { border: 1px solid rgba(201,168,76,0.2); padding: 2rem; text-align: center; background: rgba(10,6,2,0.4); }
+  .market-who-card.gold-card { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+  .mwc-badge { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 0.25rem 0.8rem; margin-bottom: 0.8rem; display: inline-block; }
+  .badge-kin { border: 1px solid var(--gold-dim); color: var(--gold); background: rgba(201,168,76,0.1); }
+  .badge-all { border: 1px solid rgba(95,168,184,0.3); color: var(--river-light); background: rgba(95,168,184,0.08); }
+  .market-who-card h4 { font-family: 'Cinzel', serif; font-size: 0.95rem; color: var(--cream); margin-bottom: 0.75rem; letter-spacing: 0.05em; }
+  .market-who-card p { font-size: 0.9rem; color: var(--cream-dim); line-height: 1.7; }
+
+  .market-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin: 1.5rem 0 2rem; }
+  .market-tab { font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; background: transparent; color: var(--cream-dim); border: 1px solid rgba(201,168,76,0.15); padding: 0.55rem 0.9rem; cursor: pointer; transition: all 0.3s; }
+  .market-tab:hover, .market-tab.active { background: rgba(201,168,76,0.1); border-color: var(--gold); color: var(--gold); }
+
+  .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 1.2rem; margin: 1.5rem 0 4rem; }
+  .listing-card { border: 1px solid rgba(201,168,76,0.15); padding: 1.75rem; background: rgba(10,6,2,0.45); transition: all 0.3s; }
+  .listing-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-3px); }
+  .listing-card.hidden { display: none; }
+  .listing-throne { font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 0.5rem; }
+  .listing-title { font-family: 'Cinzel', serif; font-size: 0.92rem; color: var(--cream); margin-bottom: 0.4rem; line-height: 1.3; }
+  .listing-seller { font-size: 0.8rem; color: var(--cream-dim); font-style: italic; margin-bottom: 0.5rem; }
+  .listing-price { font-family: 'Cinzel', serif; font-size: 1.2rem; color: var(--gold); margin-bottom: 0.4rem; }
+  .covenant-price { font-size: 0.6rem; background: rgba(201,168,76,0.1); color: var(--gold-dim); padding: 0.15rem 0.45rem; border: 1px solid rgba(201,168,76,0.2); vertical-align: middle; font-family: 'Cinzel', serif; letter-spacing: 0.08em; }
+  .tariff-price { font-size: 0.6rem; background: rgba(95,168,184,0.08); color: var(--river-light); padding: 0.15rem 0.45rem; border: 1px solid rgba(95,168,184,0.25); vertical-align: middle; font-family: 'Cinzel', serif; letter-spacing: 0.08em; }
+  .listing-desc { font-size: 0.88rem; color: var(--cream-dim); line-height: 1.6; margin-top: 0.5rem; }
+
+  .sell-box { max-width: 680px; margin: 1rem auto 0; border: 1px solid rgba(201,168,76,0.25); padding: 3rem; background: rgba(10,6,2,0.4); text-align: center; }
+  .sell-box h3 { font-family: 'Cinzel Decorative', serif; font-size: 1.4rem; color: var(--gold); margin-bottom: 0.75rem; }
+  .sell-box > p { color: var(--cream-dim); font-size: 0.95rem; margin-bottom: 1.5rem; }
+  .rate-note { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--cream-dim); background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.15); padding: 0.75rem 1.25rem; margin-bottom: 2rem; display: inline-block; }
+
+  #join { padding: 8rem 2rem; background: linear-gradient(180deg, var(--bark-mid) 0%, #0d0802 100%); }
+  .membership-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1.5rem; max-width: 1000px; margin: 3rem auto; }
+  .tier { border: 1px solid rgba(201,168,76,0.2); padding: 3rem 2rem; text-align: center; background: rgba(10,6,2,0.5); transition: all 0.4s; position: relative; }
+  .tier.featured { border-color: var(--gold); background: rgba(201,168,76,0.04); }
+  .tier.featured::after { content: '✦ Most Popular ✦'; position: absolute; top:-1px; left:50%; transform: translate(-50%,-50%); background: var(--gold); color: var(--bark); font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.15em; padding: 0.3rem 1rem; white-space: nowrap; }
+  .tier:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .tier-title { font-family: 'Cinzel Decorative', serif; font-size: 1.3rem; color: var(--gold); margin-bottom: 0.5rem; }
+  .tier-price { font-family: 'Cinzel', serif; font-size: 2.2rem; color: var(--cream); margin: 1rem 0; }
+  .tier-price span { font-size: 1rem; color: var(--cream-dim); }
+  .tier-features { list-style: none; margin: 1.5rem 0 2rem; text-align: left; }
+  .tier-features li { font-size: 0.9rem; color: var(--cream-dim); padding: 0.4rem 0 0.4rem 1.5rem; position: relative; }
+  .tier-features li::before { content: '✦'; position: absolute; left: 0; color: var(--gold); font-size: 0.6rem; top: 0.55rem; }
+
+  #signup { padding: 8rem 2rem; background: linear-gradient(180deg, #0d0802 0%, var(--bark) 100%); text-align: center; }
+  .form-wrap { max-width: 560px; margin: 2rem auto 0; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; text-align: left; margin-bottom: 1rem; }
+  .form-group label { font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 0.5rem; }
+  .form-group input, .form-group select, .form-group textarea { background: rgba(10,6,2,0.6); border: 1px solid rgba(201,168,76,0.2); color: var(--cream); padding: 0.85rem 1rem; font-family: 'Crimson Pro', serif; font-size: 1rem; outline: none; transition: border-color 0.3s; width: 100%; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group select option { background: var(--bark); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit { width: 100%; padding: 1.2rem; font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.3em; text-transform: uppercase; background: linear-gradient(135deg, var(--gold), var(--gold-dim)); color: var(--bark); border: none; cursor: pointer; transition: all 0.3s; font-weight: 600; margin-top: 1rem; }
+  .form-submit:hover { background: linear-gradient(135deg, var(--gold-light), var(--gold)); box-shadow: 0 8px 30px rgba(201,168,76,0.35); transform: translateY(-2px); }
+
+  footer { background: #050300; padding: 4rem 2rem 2rem; text-align: center; border-top: 1px solid rgba(201,168,76,0.1); }
+  .footer-brand { font-family: 'Cinzel Decorative', serif; font-size: 1.5rem; color: var(--gold); margin-bottom: 0.5rem; }
+  .footer-tagline { font-style: italic; color: var(--cream-dim); font-size: 0.9rem; margin-bottom: 2rem; }
+  .footer-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; list-style: none; margin-bottom: 3rem; }
+  .footer-links a { font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream-dim); text-decoration: none; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { font-size: 0.8rem; color: rgba(200,184,154,0.3); font-family: 'Cinzel', serif; letter-spacing: 0.1em; }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .form-row, .market-who-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-brand">⚜ Seven Thrones</a>
+  <ul class="nav-links">
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="#towns">7 Towns</a></li>
+    <li><a href="#land">The Land</a></li>
+    <li><a href="#crypto">Dragon's Gold</a></li>
+    <li><a href="#marketplace">Marketplace</a></li>
+    <li><a href="#join">Membership</a></li>
+    <li><a href="#signup">Join</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="stars"></div>
+  <div class="trees"></div>
+  <div class="hero-content">
+    <span class="crown-icon">♛</span>
+    <p class="hero-eyebrow">Established in the Arkansas Ozarks</p>
+    <h1>Seven<br><span>Thrones</span></h1>
+    <p class="hero-sub">The Kingdom of Leandria</p>
+    <div class="royal-divider"><span>⚜</span></div>
+    <p class="hero-tagline">Where ancient covenant meets wilderness — a kingdom of seven towns, one river, and a people built to last.</p>
+    <div class="btn-group">
+      <a href="#vision" class="btn-primary">Enter the Kingdom</a>
+      <a href="#marketplace" class="btn-secondary">Visit the Market</a>
+    </div>
+  </div>
+  <div class="scroll-indicator"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<section id="vision">
+  <div class="section-inner">
+    <span class="section-label reveal">The Vision</span>
+    <h2 class="reveal">Built on Covenant.<br>Rooted in the Land.</h2>
+    <div class="royal-divider reveal"><span>⚜</span></div>
+    <p class="vision-text reveal">Seven Thrones is not just a place — it is a living covenant. Carved from the hills and hollers of the Arkansas Ozarks, Leandria is a growing kingdom of seven communities united under one crown, one code, and one shared future. From the Buffalo River to the trails above it, we are building something meant to endure for generations.</p>
+    <div class="pillars">
+      <div class="pillar reveal"><span class="pillar-icon">⛺</span><h3>Camping & Outfitters</h3><p>Immersive campsites along the Ozark ridges, gear from our sporting goods stores, and guides who know every trail.</p></div>
+      <div class="pillar reveal"><span class="pillar-icon">🌊</span><h3>Buffalo River Floats</h3><p>Float trip operations on one of America's most pristine National Rivers — guided by kingdom stewards who love this land.</p></div>
+      <div class="pillar reveal"><span class="pillar-icon">🪵</span><h3>Timber Hold</h3><p>Sustainable logging and lumber from kingdom land. Handmade canoes crafted for the Buffalo River. Axe, shovel, and pick handles shaped from Ozark hardwood. Walking sticks, trail goods, and fine candles made right here — all built to last.</p></div>
+      <div class="pillar reveal"><span class="pillar-icon">🐴</span><h3>Trail Rides</h3><p>Guided horseback rides through ancient Ozark terrain — a cornerstone of the Seven Thrones experience.</p></div>
+      <div class="pillar reveal"><span class="pillar-icon">🛒</span><h3>Open Marketplace</h3><p>Covenant kin and outside sellers alike bring their goods, livestock, crops, and crafts to market — online and in person at the kingdom grounds.</p></div>
+      <div class="pillar reveal"><span class="pillar-icon">⚜</span><h3>New Covenant · ARK 9</h3><p>A spiritual society binding citizens of Leandria together through shared values, tithes, and the covenant of our forefathers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="towns">
+  <div class="section-inner">
+    <span class="section-label reveal">The Seven</span>
+    <h2 class="reveal">Seven Towns.<br>One Kingdom.</h2>
+    <div class="royal-divider reveal"><span>⚜</span></div>
+    <p class="vision-text reveal">Each of the seven towns of Leandria stands as its own sovereign front — free to pursue its own agriculture, livestock, trade, and commerce as it sees fit. United under one crown, diverse in their callings. This is the way of our forefathers: free people, free enterprise, one covenant.</p>
+    <div class="towns-grid">
+      <div class="town-card reveal"><div class="town-num">I</div><div class="town-name">The Seat</div><div class="town-desc">Crown, council & the law of the land</div></div>
+      <div class="town-card reveal"><div class="town-num">II</div><div class="town-name">The Market</div><div class="town-desc">Free trade, wares & open commerce</div></div>
+      <div class="town-card reveal"><div class="town-num">III</div><div class="town-name">The Homestead</div><div class="town-desc">Agriculture, harvest & the fruits of the land</div></div>
+      <div class="town-card reveal"><div class="town-num">IV</div><div class="town-name">The River Ward</div><div class="town-desc">Buffalo River, outfitters & waterway commerce</div></div>
+      <div class="town-card reveal"><div class="town-num">V</div><div class="town-name">The Timber Hold</div><div class="town-desc">Logging, lumber, canoes, tool handles, walking sticks & candles</div></div>
+      <div class="town-card reveal"><div class="town-num">VI</div><div class="town-name">The Sanctuary</div><div class="town-desc">Covenant, spirit & the New Covenant gathering</div></div>
+      <div class="town-card reveal"><div class="town-num">VII</div><div class="town-name">The Crossroads</div><div class="town-desc">Gateway, hospitality, charging station, showers & laundromat</div></div>
+    </div>
+    <div class="pillar reveal" style="max-width:700px;margin:3rem auto 0;text-align:center;padding:2.5rem;">
+      <span class="pillar-icon">⚖️</span>
+      <h3 style="text-align:center;">Kingdom Tariffs</h3>
+      <p>Trade among the seven towns flows under the protection of the Ark Covenant — the original agreement of our forefathers. Those who were part of the old covenant trade as kin, bound by its terms and its trust.</p><br>
+      <p>Any nation, merchant, or enterprise that stands outside the Ark Covenant trades into Leandria on kingdom tariff. No exceptions. The crown sets the rate. The toll road enforces it. What crosses our border from outside the covenant pays its due to the kingdom that built what they seek to profit from.</p><br>
+      <p style="font-style:italic;color:var(--gold-dim);">"Our forefathers did not build the Ark for those who refused to enter it. But they may trade at the gate — at the king's price."</p>
+    </div>
+    <p class="vision-text reveal" style="margin-top:3rem;font-style:italic;">"Each throne sovereign. Each front free. All seven bound by covenant — as our forefathers intended."</p>
+  </div>
+</section>
+
+<section id="land">
+  <div class="section-inner">
+    <span class="section-label reveal">The Territory</span>
+    <h2 class="reveal">Ozark Land &<br>Buffalo River Country</h2>
+    <div class="royal-divider reveal"><span>⚜</span></div>
+    <p class="vision-text reveal">The kingdom sits in the hill country of the Arkansas Ozarks near Harrison — ancient timber land, ridge trails, and river bottoms. The road through the kingdom will one day carry thousands of travelers, and those who travel it will pay a toll to sustain what we have built here.</p>
+    <div class="land-features">
+      <span class="land-tag reveal">Buffalo River Floats</span>
+      <span class="land-tag reveal">Trail Riding</span>
+      <span class="land-tag reveal">Primitive Camping</span>
+      <span class="land-tag reveal">Timber Operations</span>
+      <span class="land-tag reveal">Sporting Goods</span>
+      <span class="land-tag reveal">Kingdom Tariffs</span>
+      <span class="land-tag reveal">Kingdom Road Tollway</span>
+      <span class="land-tag reveal">Harrison, AR Area</span>
+    </div>
+    <div class="pillar reveal" style="max-width:600px;margin:1rem auto 0;text-align:center;padding:2rem;">
+      <span class="pillar-icon">📍</span>
+      <h3 style="text-align:center;">The Kingdom Grounds</h3>
+      <p style="margin-bottom:1rem;">The founding land of Leandria — <b>6 acres</b> on the <b>Kings Road</b>, Hasty, Newton County, Arkansas. Where County Road 71 meets the ridge and the Kings Road begins.</p>
+      <p style="font-family:'Cinzel',serif;font-size:0.8rem;letter-spacing:0.2em;color:var(--gold);">36.027709° N · 93.031598° W</p>
+      <p style="margin-top:1rem;font-style:italic;font-size:0.9rem;color:var(--cream-dim);">This is where the kingdom begins. The land is real. The Kings Road is being built.</p>
+    </div>
+  </div>
+</section>
+
+<section id="crypto">
+  <div class="section-inner">
+    <span class="section-label reveal">Kingdom Currency</span>
+    <h2 class="reveal">Dragon's Gold</h2>
+    <div class="royal-divider reveal"><span>⚜</span></div>
+    <p class="vision-text reveal">The official currency of Leandria — a community cryptocurrency that powers commerce between the seven towns, rewards covenant members, and anchors the kingdom's economy to something real.</p>
+    <div class="crypto-box reveal">
+      <span class="crypto-symbol">🐉</span>
+      <div class="crypto-name">Dragon's Gold</div>
+      <div class="crypto-ticker">$DRG7</div>
+      <p style="color:var(--cream-dim);font-size:0.95rem;line-height:1.8;">Earned through labor, trade, and covenant. Spent across all seven towns. The blood of the kingdom's economy — backed by land, timber, and the loyalty of its people.</p>
+    </div>
+    <p style="text-align:center;font-style:italic;color:var(--cream-dim);font-size:0.95rem;margin-top:1rem;" class="reveal">Launch details announced to covenant members first.</p>
+  </div>
+</section>
+
+<!-- MARKETPLACE -->
+<section id="marketplace">
+  <div class="section-inner">
+    <span class="section-label reveal">Open to All</span>
+    <h2 class="reveal">The Kingdom Marketplace</h2>
+    <div class="royal-divider reveal"><span>⚜</span></div>
+    <p class="vision-text reveal">Anyone can come sell in the Seven Thrones marketplace — online and in real life at the kingdom market grounds. Covenant kin sell at protected rates. Outside sellers and travelers are welcome too and pay the kingdom's tariff on their sales. Seven thrones, seven categories. Bring your wares.</p>
+
+    <div class="market-who-grid reveal">
+      <div class="market-who-card gold-card">
+        <div class="mwc-badge badge-kin">Covenant Kin</div>
+        <h4>Protected Rates for Kin</h4>
+        <p>Ark Covenant members and kin of our forefathers sell under protected covenant terms — lower fees, priority listing, and first pick of real-life market space on the kingdom grounds.</p>
+      </div>
+      <div class="market-who-card">
+        <div class="mwc-badge badge-all">Open to Everyone</div>
+        <h4>All Sellers Welcome</h4>
+        <p>You don't have to be covenant to sell here. Outside sellers are welcome online and in person. Kingdom tariff applies to outside sales — the gate is open, but it has a price.</p>
+      </div>
+    </div>
+
+    <div class="market-tabs reveal">
+      <button class="market-tab active" onclick="filterMarket(this,'all')">All Thrones</button>
+      <button class="market-tab" onclick="filterMarket(this,'seat')">I · The Seat</button>
+      <button class="market-tab" onclick="filterMarket(this,'market')">II · Market</button>
+      <button class="market-tab" onclick="filterMarket(this,'homestead')">III · Homestead</button>
+      <button class="market-tab" onclick="filterMarket(this,'river')">IV · River Ward</button>
+      <button class="market-tab" onclick="filterMarket(this,'timber')">V · Timber Hold</button>
+      <button class="market-tab" onclick="filterMarket(this,'sanctuary')">VI · Sanctuary</button>
+      <button class="market-tab" onclick="filterMarket(this,'crossroads')">VII · Crossroads</button>
+    </div>
+
+    <div class="listings-grid" id="listingsGrid">
+      <div class="listing-card reveal" data-throne="homestead">
+        <div class="listing-throne">III · The Homestead</div>
+        <div class="listing-title">Fresh Ozark Honey — 12oz Jars</div>
+        <div class="listing-seller">Covenant Kin · Harrison, AR</div>
+        <div class="listing-price">$12 <span class="covenant-price">Covenant Rate</span></div>
+        <div class="listing-desc">Raw wildflower honey harvested from the ridge. Limited supply each season.</div>
+        <a href="#sell" class="btn-secondary" style="font-size:0.62rem;padding:0.5rem 1rem;margin-top:1rem;">Contact Seller</a>
+      </div>
+      <div class="listing-card reveal" data-throne="timber">
+        <div class="listing-throne">V · Timber Hold</div>
+        <div class="listing-title">Ozark White Oak Lumber — Per Board Ft</div>
+        <div class="listing-seller">Covenant Kin · Ozark Ridges</div>
+        <div class="listing-price">$4.50 <span class="covenant-price">Covenant Rate</span></div>
+        <div class="listing-desc">Locally milled white oak, air dried. Good for flooring, furniture & building.</div>
+        <a href="#sell" class="btn-secondary" style="font-size:0.62rem;padding:0.5rem 1rem;margin-top:1rem;">Contact Seller</a>
+      </div>
+      <div class="listing-card reveal" data-throne="timber">
+        <div class="listing-throne">V · Timber Hold</div>
+        <div class="listing-title">Handmade Ozark Canoes</div>
+        <div class="listing-seller">Covenant Kin · Timber Hold</div>
+        <div class="listing-price">By Arrangement <span class="covenant-price">Covenant Rate</span></div>
+        <div class="listing-desc">Hand-crafted wooden canoes built right here in the Timber Hold — made for the Buffalo River and Ozark waterways. Each one shaped, fitted, and finished by kingdom craftsmen.</div>
+        <a href="#sell" class="btn-secondary" style="font-size:0.62rem;padding:0.5rem 1rem;margin-top:1rem;">Contact Seller</a>
+      </div>
+      <div class="listing-card reveal" data-throne="timber">
+        <div class="listing-throne">V · Timber Hold</div>
+        <div class="listing-title">Tool Handles — Axe, Shovel & Pick</div>
+        <div class="listing-seller">Covenant Kin · Timber Hold</div>
+        <div class="listing-price">$18–$45 <span class="covenant-price">Covenant Rate</span></div>
+        <div class="listing-desc">Hand-shaped hardwood handles for axes, shovels, and picks. Ozark hickory and ash. Built to work, not just look good.</div>
+        <a href="#sell" class="btn-secondary" style="font-size:0.62rem;padding:0.5rem 1rem;margin-top:1rem;">Contact Seller</a>
+      </div>
+      <div class="listing-card reveal" data-throne="timber">
+        <div class="listing-throne">V · Timber Hold</div>
+        <div class="listing-title">Handcarved Walking Sticks</div>
+        <div class="listing-seller">Covenant Kin · Timber Hold</div>
+        <div class="listing-price">$25–$80 <span class="covenant-price">Covenant Rate</span></div>
+        <div class="listing-desc">Trail-ready walking sticks carved from Ozark hardwood. Custom carvings available. Great for the ridge trails or just to carry the kingdom with you.</div>
+        <a href="#sell" class="btn-secondary" style="font-size:0.62rem;padding:0.5rem 1rem;margin-top:1rem;">Contact Seller</a>
+      </div>
+      <div class="listing-card reveal" data-throne="sanctuary">
+        <div class="listing-throne">VI · The Sanctuary</div>
+        <div class="listing-title">Kingdom Candles — Hand Poured</div>
+        <div class="listing-seller">Covenant Kin · The Sanctuary</div>
+        <div class="listing-price">$12–$28 <span class="covenant-price">Covenant Rate</span></div>
+        <div class="listing-desc">Hand-poured candles made in the kingdom — Ozark cedar, beeswax, and wildflower scents. The candle shop is just getting started. Come be part of it.</div>
+        <a href="#sell" class="btn-secondary" style="font-size:0.62rem;padding:0.5rem 1rem;margin-top:1rem;">Contact Seller</a>
+      </div>
+      <div class="listing-card reveal" data-throne="crossroads">
+        <div class="listing-throne">VII · The Crossroads</div>
+        <div class="listing-title">Traveler Services — Showers, Laundry & Charge Up</div>
+        <div class="listing-seller">Kingdom Services · The Crossroads</div>
+        <div class="listing-price">Coming Soon <span class="tariff-price">Open to All</span></div>
+        <div class="listing-desc">Hot showers, a laundromat, and a charging station for phones, devices, and electric vehicles — right at the gateway to the kingdom. Built for campers, travelers, and anyone passing through.</div>
+        <a href="#signup" class="btn-secondary" style="font-size:0.62rem;padding:0.5rem 1rem;margin-top:1rem;">Get Notified</a>
+      </div>
+      <div class="listing-card reveal" data-throne="river">
+        <div class="listing-throne">IV · River Ward</div>
+        <div class="listing-title">Buffalo River Float Guide — Half Day</div>
+        <div class="listing-seller">Covenant Kin · River Ward</div>
+        <div class="listing-price">$75 <span class="covenant-price">Covenant Rate</span></div>
+        <div class="listing-desc">Guided float on the Buffalo National River. Canoe included. Covenant members get priority booking.</div>
+        <a href="#sell" class="btn-secondary" style="font-size:0.62rem;padding:0.5rem 1rem;margin-top:1rem;">Contact Seller</a>
+      </div>
+      <div class="listing-card reveal" data-throne="crossroads">
+        <div class="listing-throne">VII · The Crossroads</div>
+        <div class="listing-title">Handmade Leather Goods</div>
+        <div class="listing-seller">Outside Seller · Traveling Craftsman</div>
+        <div class="listing-price">$35+ <span class="tariff-price">Tariff Applied</span></div>
+        <div class="listing-desc">Belts, sheaths, bags — hand-tooled leather. Custom orders welcome. Kingdom tariff included in price.</div>
+        <a href="#sell" class="btn-secondary" style="font-size:0.62rem;padding:0.5rem 1rem;margin-top:1rem;">Contact Seller</a>
+      </div>
+      <div class="listing-card reveal" data-throne="homestead">
+        <div class="listing-throne">III · The Homestead</div>
+        <div class="listing-title">Heritage Breed Livestock — Inquire</div>
+        <div class="listing-seller">Covenant Kin · The Homestead</div>
+        <div class="listing-price">By Arrangement <span class="covenant-price">Covenant Rate</span></div>
+        <div class="listing-desc">Pasture-raised heritage breeds available seasonally. Covenant kin get first pick.</div>
+        <a href="#sell" class="btn-secondary" style="font-size:0.62rem;padding:0.5rem 1rem;margin-top:1rem;">Contact Seller</a>
+      </div>
+      <div class="listing-card reveal" data-throne="market">
+        <div class="listing-throne">II · The Market</div>
+        <div class="listing-title">Full Day Trail Ride — Guided</div>
+        <div class="listing-seller">Covenant Kin · The Market</div>
+        <div class="listing-price">$120 <span class="covenant-price">Covenant Rate</span></div>
+        <div class="listing-desc">Full day horseback ride through Ozark ridge country. Lunch provided. Groups welcome.</div>
+        <a href="#sell" class="btn-secondary" style="font-size:0.62rem;padding:0.5rem 1rem;margin-top:1rem;">Contact Seller</a>
+      </div>
+    </div>
+
+    <!-- LIST YOUR GOODS FORM -->
+    <div id="sell" class="sell-box reveal">
+      <h3>List Your Goods</h3>
+      <p>Covenant kin or outside seller — anyone can bring their wares to the kingdom market, online or in person at the Seven Thrones grounds. Fill out below and a kingdom herald will be in touch.</p>
+      <div class="rate-note">⚜ &nbsp; Covenant members: protected rates &nbsp;·&nbsp; Outside sellers: kingdom tariff applies &nbsp; ⚜</div>
+      <div class="form-wrap" style="margin-top:0;text-align:left;">
+        <div class="form-row">
+          <div class="form-group"><label>Your Name</label><input type="text" placeholder="Seller name"></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Phone (Optional)</label><input type="tel" placeholder="(555) 000-0000"></div>
+          <div class="form-group"><label>Your Location</label><input type="text" placeholder="City, State or 'On the road'"></div>
+        </div>
+        <div class="form-group">
+          <label>Throne Category</label>
+          <select>
+            <option value="">Select a throne...</option>
+            <option>I · The Seat — Governance & Services</option>
+            <option>II · The Market — General Trade & Wares</option>
+            <option>III · The Homestead — Agriculture, Crops & Livestock</option>
+            <option>IV · River Ward — Float Trips, Fishing & Water</option>
+            <option>V · Timber Hold — Lumber, Canoes, Tool Handles, Walking Sticks & Candles</option>
+            <option>VI · The Sanctuary — Spiritual, Covenant & Handmade</option>
+            <option>VII · The Crossroads — Crafts, Food & Traveler Goods</option>
+          </select>
+        </div>
+        <div class="form-group"><label>What Are You Selling?</label><input type="text" placeholder="Name of your good, service, livestock, or crop"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Price / Rate</label><input type="text" placeholder="$0.00 or 'By arrangement'"></div>
+          <div class="form-group">
+            <label>How Do You Want to Sell?</label>
+            <select>
+              <option>Online listing only</option>
+              <option>In-person at kingdom grounds only</option>
+              <option>Both online and in-person</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Tell Us About Your Goods</label><textarea placeholder="What are you offering? Quantity, availability, how people can get it..."></textarea></div>
+        <div class="form-group">
+          <label>Are You a Covenant Member?</label>
+          <select>
+            <option>Yes — I am covenant kin (protected rates apply)</option>
+            <option>No — outside seller (kingdom tariff applies)</option>
+            <option>Not yet — I'd like to join the covenant first</option>
+          </select>
+        </div>
+        <button class="form-submit" onclick="handleListingSubmit(event)">⚜ &nbsp; Submit Your Listing &nbsp; ⚜</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="section-inner">
+    <span class="section-label reveal">Covenant Membership</span>
+    <h2 class="reveal">Choose Your Place<br>in the Kingdom</h2>
+    <div class="royal-divider reveal"><span>⚜</span></div>
+    <p class="vision-text reveal">Membership in Seven Thrones & the New Covenant is more than a subscription — it is an oath. Covenant members sell at protected rates, access priority market listings, and stand under the banner of our forefathers.</p>
+    <div class="membership-grid">
+      <div class="tier reveal">
+        <div class="tier-title">Traveler</div>
+        <div class="tier-price">Free <span>/ entry</span></div>
+        <ul class="tier-features">
+          <li>Kingdom newsletter & updates</li>
+          <li>Access to public events & markets</li>
+          <li>Camping gear discounts</li>
+          <li>Early float trip booking access</li>
+          <li>Browse & buy in the marketplace</li>
+        </ul>
+        <a href="#signup" class="btn-secondary">Join Free</a>
+      </div>
+      <div class="tier featured reveal">
+        <div class="tier-title">Covenant</div>
+        <div class="tier-price">$33 <span>/ month</span></div>
+        <ul class="tier-features">
+          <li>Full New Covenant membership</li>
+          <li>$DRG7 Dragon's Gold allocation</li>
+          <li>Protected covenant seller rates</li>
+          <li>Priority market listing & grounds space</li>
+          <li>Trail ride & camping priority</li>
+          <li>Voting rights in kingdom council</li>
+          <li>Official covenant oath & seal</li>
+        </ul>
+        <a href="#signup" class="btn-primary">Enter Covenant</a>
+      </div>
+      <div class="tier reveal">
+        <div class="tier-title">Noble</div>
+        <div class="tier-price">$111 <span>/ month</span></div>
+        <ul class="tier-features">
+          <li>Everything in Covenant</li>
+          <li>Named in the kingdom record</li>
+          <li>Land plot consideration rights</li>
+          <li>Kings for Hire service access</li>
+          <li>Official coin in your name</li>
+          <li>Premium storefront in marketplace</li>
+          <li>Direct audience with King Leander</li>
+        </ul>
+        <a href="#signup" class="btn-secondary">Claim Nobility</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="signup">
+  <div class="section-inner">
+    <span class="section-label reveal">Register</span>
+    <h2 class="reveal">Claim Your Place<br>in Leandria</h2>
+    <div class="royal-divider reveal"><span>⚜</span></div>
+    <p class="vision-text reveal">The kingdom grows one covenant at a time. Fill out the form below and a kingdom herald will reach out to you personally.</p>
+    <div class="form-wrap reveal">
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="Your name"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Your name"></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+      <div class="form-group"><label>Phone (Optional)</label><input type="tel" placeholder="(555) 000-0000"></div>
+      <div class="form-group">
+        <label>Membership Tier</label>
+        <select>
+          <option value="">Select your calling...</option>
+          <option>Traveler — Free</option>
+          <option>Covenant Member — $33/month</option>
+          <option>Noble — $111/month</option>
+        </select>
+      </div>
+      <div class="form-group"><label>What Brings You to the Kingdom?</label><textarea placeholder="Camping, trail rides, the New Covenant, Dragon's Gold, selling in the marketplace, land opportunity..."></textarea></div>
+      <button class="form-submit" onclick="handleSubmit(event)">⚜ &nbsp; Pledge Your Covenant &nbsp; ⚜</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Seven Thrones · Leandria</div>
+  <p class="footer-tagline">The Arkansas Ozarks · The New Covenant · ARK 9</p>
+  <div class="royal-divider" style="max-width:300px;margin:0 auto 2rem;"><span>⚜</span></div>
+  <ul class="footer-links">
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="#towns">Seven Towns</a></li>
+    <li><a href="#land">The Land</a></li>
+    <li><a href="#crypto">Dragon's Gold</a></li>
+    <li><a href="#marketplace">Marketplace</a></li>
+    <li><a href="#join">Membership</a></li>
+    <li><a href="#signup">Join</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Seven Thrones Games & Entertainment · Leandria · All Rights Reserved</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  function filterMarket(btn, throne) {
+    document.querySelectorAll('.market-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.listing-card').forEach(card => {
+      card.classList.toggle('hidden', throne !== 'all' && card.dataset.throne !== throne);
+    });
+  }
+
+  function handleSubmit(e) {
+    const btn = e.target; btn.textContent = '✦  Covenant Received — Welcome to Leandria  ✦';
+    btn.style.background = 'linear-gradient(135deg,#3a6e3a,#1a4a1a)'; btn.style.color = '#c9ffaa'; btn.disabled = true;
+  }
+
+  function handleListingSubmit(e) {
+    const btn = e.target; btn.textContent = '✦  Listing Received — A Herald Will Contact You  ✦';
+    btn.style.background = 'linear-gradient(135deg,#3a6e3a,#1a4a1a)'; btn.style.color = '#c9ffaa'; btn.disabled = true;
+  }
+</script>
+</body>
+</html>
